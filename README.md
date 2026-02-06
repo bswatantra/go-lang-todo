@@ -89,6 +89,17 @@ curl -X DELETE http://localhost:8000/todos/1
 
 ---
 
+## 📮 Postman
+A Postman collection is included for easy testing:
+- **File**: `Todo-App.postman_collection.json`
+- **How to use**:
+    1. Open Postman.
+    2. Click **Import**.
+    3. Drag and drop the `Todo-App.postman_collection.json` file.
+    4. Run the requests!
+
+---
+
 ## 🏗️ Design Pattern
 This project uses a layered architecture:
 1.  **Handler**: Manages HTTP requests/responses and routing.

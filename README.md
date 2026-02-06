@@ -28,7 +28,7 @@ A clean, modular TODO application built with Go, following the Repository-Servic
 
 ### Prerequisites
 - Go 1.18+ (tested with 1.25)
-- [Air](github.com/air-verse/air) (for live reload)
+- [Air](https://github.com/air-verse/air) (for live reload)
 
 ### Running the Server
 

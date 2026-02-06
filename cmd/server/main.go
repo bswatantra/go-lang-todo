@@ -3,22 +3,37 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 
+	"github.com/joho/godotenv"
 	"github.com/user/todo-app/internal/handler"
 	"github.com/user/todo-app/internal/repository"
 	"github.com/user/todo-app/internal/service"
 )
 
 func main() {
+	// Load environment variables
+	if err := godotenv.Load(); err != nil {
+		log.Println("No .env file found, using system environment variables")
+	}
+
+	// Initialize Database
+	db, err := repository.InitDB()
+	if err != nil {
+		log.Fatalf("Database initialization failed: %v", err)
+	}
+
 	// Initialize dependencies
-	repo := repository.NewMemoryRepository()
+	repo := repository.NewGormRepository(db)
 	svc := service.NewService(repo)
 	h := handler.NewHandler(svc)
 
-	// In a real app, we might use a router like chi or gorilla/mux,
-	// but for this example, our handler implements ServeHTTP and handles its own routing.
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8000"
+	}
+	port = ":" + port
 
-	port := ":8000"
 	log.Printf("Server starting on %s...", port)
 
 	if err := http.ListenAndServe(port, h); err != nil {

@@ -47,6 +47,28 @@ The server will start on [http://localhost:8000](http://localhost:8000).
 
 ---
 
+## 🗄️ Database Configuration
+The application supports multiple databases via environment variables. Create a `.env` file based on `.env.example`.
+
+### Supported Databases:
+1.  **SQLite** (Default)
+    ```env
+    DB_TYPE=sqlite
+    DB_DSN=todo.db
+    ```
+2.  **MySQL**
+    ```env
+    DB_TYPE=mysql
+    DB_DSN="user:password@tcp(127.0.0.1:3306)/todo_app?charset=utf8mb4&parseTime=True&loc=Local"
+    ```
+3.  **PostgreSQL**
+    ```env
+    DB_TYPE=postgres
+    DB_DSN="host=localhost user=todo password=todo dbname=todo port=5432 sslmode=disable TimeZone=UTC"
+    ```
+
+---
+
 ## 📡 API Endpoints
 
 | Method | Endpoint      | Description           |

@@ -34,7 +34,7 @@ func main() {
 	}
 	port = ":" + port
 
-	log.Printf("Server starting on %s...", port)
+	log.Printf("Server starting on %s", "http://localhost"+port)
 
 	if err := http.ListenAndServe(port, h); err != nil {
 		log.Fatalf("Server failed: %v", err)

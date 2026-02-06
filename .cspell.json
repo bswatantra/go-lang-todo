@@ -9,7 +9,9 @@
     "dialector",
     "Dialector",
     "dsn",
-    "DSN"
+    "DSN",
+    "tmpl",
+    "tpl"
   ],
   "ignorePaths": [
     "node_modules",

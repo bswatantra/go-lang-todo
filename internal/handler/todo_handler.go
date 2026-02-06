@@ -83,7 +83,7 @@ func (h *Handler) handleCreate(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(todo)
 }
 
-func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) handleList(w http.ResponseWriter, _ *http.Request) {
 	todos, err := h.svc.GetAllTodos()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -94,7 +94,7 @@ func (h *Handler) handleList(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(todos)
 }
 
-func (h *Handler) handleGet(w http.ResponseWriter, r *http.Request, id int) {
+func (h *Handler) handleGet(w http.ResponseWriter, _ *http.Request, id int) {
 	todo, err := h.svc.GetTodo(id)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusNotFound)
@@ -105,7 +105,7 @@ func (h *Handler) handleGet(w http.ResponseWriter, r *http.Request, id int) {
 	json.NewEncoder(w).Encode(todo)
 }
 
-func (h *Handler) handleToggle(w http.ResponseWriter, r *http.Request, id int) {
+func (h *Handler) handleToggle(w http.ResponseWriter, _ *http.Request, id int) {
 	todo, err := h.svc.ToggleTodo(id)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusNotFound)
@@ -116,7 +116,7 @@ func (h *Handler) handleToggle(w http.ResponseWriter, r *http.Request, id int) {
 	json.NewEncoder(w).Encode(todo)
 }
 
-func (h *Handler) handleDelete(w http.ResponseWriter, r *http.Request, id int) {
+func (h *Handler) handleDelete(w http.ResponseWriter, _ *http.Request, id int) {
 	if err := h.svc.RemoveTodo(id); err != nil {
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return

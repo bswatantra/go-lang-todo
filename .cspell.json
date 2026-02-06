@@ -1,0 +1,20 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "Gorm",
+    "gorm",
+    "metacloud",
+    "godotenv",
+    "dialector",
+    "Dialector",
+    "dsn",
+    "DSN"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "tmp",
+    ".git"
+  ]
+}
